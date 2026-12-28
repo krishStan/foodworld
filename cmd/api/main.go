@@ -11,6 +11,7 @@ import (
 
 	"foodworld/internal/config"
 	"foodworld/internal/httpapi"
+	"foodworld/internal/menu"
 	"foodworld/internal/platform/postgres"
 )
 
@@ -36,9 +37,11 @@ func run() error {
 	}
 	defer db.Close()
 
+	menuSvc := menu.NewService(menu.NewRepository(db))
+
 	srv := &http.Server{
 		Addr:              "127.0.0.1:" + cfg.Port,
-		Handler:           httpapi.NewRouter(db),
+		Handler:           httpapi.NewRouter(db, menuSvc),
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 

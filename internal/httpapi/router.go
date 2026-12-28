@@ -8,11 +8,14 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"foodworld/internal/menu"
 )
 
-func NewRouter(db *pgxpool.Pool) http.Handler {
+func NewRouter(db *pgxpool.Pool, menuSvc *menu.Service) http.Handler {
 	r := gin.Default()
 	r.GET("/health", health(db))
+	r.GET("/dishes", listDishes(menuSvc))
 	return r
 }
 
