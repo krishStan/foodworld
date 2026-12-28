@@ -4,7 +4,7 @@ A food ordering system for learning Go, RabbitMQ, SQS, Redis and WebSockets.
 
 This file is the single place for the plan, decisions and progress. When something changes, update the relevant section and add a line to the change log.
 
-**Current step:** Setup, step 4
+**Current step:** Setup, step 5
 
 ## 1. What it does
 
@@ -110,7 +110,7 @@ These all live in config, not in the code.
 - [x] 1. Create the Go module and Git repo
 - [x] 2. Run Postgres with Docker Compose
 - [x] 3. Create the first tables and seed data
-- [ ] 4. Start the API with config, a DB connection and `GET /health`
+- [x] 4. Start the API with config, a DB connection and `GET /health`
 - [ ] 5. Add `GET /dishes`
 
 RabbitMQ, ElasticMQ, Redis and Redis Insight are added when a problem first needs them.
@@ -160,3 +160,5 @@ Copy this for each problem as we solve it:
 | 2026-12-26 | Setup step 1 done: Go module, folders, Git and GitHub |
 | 2026-12-26 | Setup step 2 done: Postgres 17 running in Docker Compose |
 | 2026-12-26 | Setup step 3 done: six tables created, 10 dishes and 3 users seeded |
+| 2026-12-28 | Paused during setup step 4: API code written, database password mismatch still to fix |
+| 2026-12-28 | Setup step 4 done: API runs, `/health` returns 503 when Postgres is down and recovers |
